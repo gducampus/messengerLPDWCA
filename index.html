@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Chat</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+  </head>
+  <body>
+    <main class="phone-frame" aria-label="Mini chat">
+      <section class="chat-app">
+        <aside class="sidebar" aria-label="Conversations">
+          <header class="sidebar-header">
+            <div class="profile">
+              <span class="avatar avatar-me">RM</span>
+              <div>
+                <h1>Discussions</h1>
+                <p>Connecte</p>
+              </div>
+            </div>
+
+            <button class="icon-button" type="button" aria-label="Nouvelle discussion">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+          </header>
+
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m21 21-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" />
+            </svg>
+            <input type="search" placeholder="Rechercher ou demarrer une discussion" />
+          </label>
+
+          <div class="conversation-list">
+            <article class="conversation active">
+              <span class="avatar">AM</span>
+              <div class="conversation-body">
+                <div class="conversation-top">
+                  <h2>Amine</h2>
+                  <time datetime="2026-05-28T14:42">14:42</time>
+                </div>
+                <p>On se retrouve dans 10 minutes ?</p>
+              </div>
+            </article>
+
+            <article class="conversation">
+              <span class="avatar avatar-rose">LN</span>
+              <div class="conversation-body">
+                <div class="conversation-top">
+                  <h2>Lina</h2>
+                  <time datetime="2026-05-28T13:18">13:18</time>
+                </div>
+                <p>J'ai envoye les images.</p>
+              </div>
+            </article>
+
+            <article class="conversation">
+              <span class="avatar avatar-blue">BK</span>
+              <div class="conversation-body">
+                <div class="conversation-top">
+                  <h2>Back Office</h2>
+                  <time datetime="2026-05-28T09:05">09:05</time>
+                </div>
+                <p>La page est prete pour le test.</p>
+              </div>
+            </article>
+          </div>
+        </aside>
+
+        <section class="chat-panel" aria-label="Conversation avec Amine">
+          <header class="chat-header">
+            <div class="profile">
+              <span class="avatar">AM</span>
+              <div>
+                <h2>Amine</h2>
+                <p>en ligne</p>
+              </div>
+            </div>
+
+            <div class="header-actions">
+              <button class="icon-button" type="button" aria-label="Appel vocal">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.75 19.75 0 0 1-8.59-3.07 19.27 19.27 0 0 1-6-6A19.75 19.75 0 0 1 2.16 4.18 2 2 0 0 1 4.14 2h3a2 2 0 0 1 2 1.72c.13.96.35 1.9.66 2.8a2 2 0 0 1-.45 2.11L8.08 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.31 1.84.53 2.8.66A2 2 0 0 1 22 16.92Z" />
+                </svg>
+              </button>
+              <button class="icon-button" type="button" aria-label="Options">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 12h.01M19 12h.01M5 12h.01" />
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="message-area">
+            <div class="day-pill">Aujourd'hui</div>
+
+            <article class="message received">
+              <p>Salut, tu as fini la maquette du mini chat ?</p>
+              <time datetime="2026-05-28T14:31">14:31</time>
+            </article>
+
+            <article class="message sent">
+              <p>Oui, j'ai garde une interface simple et proche de WhatsApp.</p>
+              <span class="message-meta">
+                <time datetime="2026-05-28T14:35">14:35</time>
+                <span class="checks" aria-label="Message lu">&check;&check;</span>
+              </span>
+            </article>
+
+            <article class="message received">
+              <p>Parfait. Il faut que ca marche bien sur mobile aussi.</p>
+              <time datetime="2026-05-28T14:39">14:39</time>
+            </article>
+
+            <article class="message sent">
+              <p>Oui, la liste se masque et la conversation prend toute la largeur sur petit ecran.</p>
+              <span class="message-meta">
+                <time datetime="2026-05-28T14:40">14:40</time>
+                <span class="checks" aria-label="Message lu">&check;&check;</span>
+              </span>
+            </article>
+
+            <article class="message received">
+              <p>On se retrouve dans 10 minutes ?</p>
+              <time datetime="2026-05-28T14:42">14:42</time>
+            </article>
+            <div id="status">Status</div>
+          </div>
+
+          <form class="composer" id="form" action="#">
+            <button class="icon-button soft" type="button" aria-label="Ajouter une piece jointe">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.2-9.19a4 4 0 0 1 5.65 5.65l-9.2 9.19a2 2 0 1 1-2.83-2.83l8.49-8.48" />
+              </svg>
+            </button>
+            <input type="text" id="message" placeholder="Ecrire un message" aria-label="Message" />
+            <button class="send-button" id="btn" type="submit" aria-label="Envoyer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4 20-7Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+            </button>
+          </form>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+    <script>
+      if('serviceWorker' in navigator){
+        navigator.serviceWorker.register('sw.js');
+      }
+
+      if(window.caches){
+        caches.open('lpdwca').then(cache=>{
+            cache.addAll([
+              'index.html',
+              'manifest.webmanifest'
+            ])
+        })
+      }
+
+      if(window.Notification && window.Notification !== "denied"){
+        Notification.requestPermission(perm =>{
+          if(perm === "granted"){
+            const notif = new Notification ("Ma première notification")
+          }else{
+            console.log("vous n'avez pas autorisé")
+          }
+        })
+      }
+    </script>
+  </body>
+</html>
